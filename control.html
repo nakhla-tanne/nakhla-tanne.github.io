@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><script>(function(){var TS='https://api.thingspeak.com/channels/3614390/feeds.json?results=2&status=true',LV=['COLD','COLD/NORMAL','NORMAL','NORMAL/WARM','WARM','WARM/HOT','HOT'],C=null,CT=0,_f=window.fetch.bind(window);
+var WXC=[null,null,null];function lwx(){[[21.49,39.19],[47.99,7.85],[69.65,18.96]].forEach(function(p,i){_f('https://api.open-meteo.com/v1/forecast?latitude='+p[0]+'&longitude='+p[1]+'&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m').then(function(r){return r.json()}).then(function(j){var q=j.current;WXC[i]=[q.temperature_2m,q.relative_humidity_2m,q.weather_code,q.wind_speed_10m]}).catch(function(){})})}lwx();setInterval(lwx,600000);
+function lv(t){return t<16?0:t<20?1:t<23?2:t<25?3:t<27.5?4:t<29?5:6}
+window.fetch=function(u,o){u=String(u);
+ if(u.indexOf('/data')==0){if(C&&Date.now()-CT<15000)return Promise.resolve({json:function(){return Promise.resolve(C)}});
+  return _f(TS+'&_='+Date.now()).then(function(r){return r.json()}).then(function(j){var f=(j.feeds||[]).filter(function(x){return x.field1!=null}).pop();if(!f)throw new Error('no data');
+   var t=+f.field1,h=+f.field2,sp=+f.field3||0,on=+f.field5==1,q=String(f.status||'').split('|');
+   C={t:t,h:h,ts:LV[lv(t)],fan:on?1:0,sp:sp,mode:null,ms:null,demo:0,hot:t>=25,wet:h>=70,on:25,rh:70,up:0,wh:0,cr:q.length>=4?[q[0],q[1],q[2]]:['6,7,1','8,9,2','10,2,4'],tf:q.length>=6?[q[4].split(',').map(Number),q[5].split(',').map(Number)]:null};C.wx=WXC;CT=Date.now();
+   return {json:function(){return Promise.resolve(C)}}})}
+ if(u.indexOf('/cmd')==0||u.indexOf('/admin')==0)return Promise.resolve({ok:false});
+ return _f(u,o)};
+document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('gh');var v=document.getElementById('vo');if(v)v.textContent='View only · control on site'});})();</script>
+<style>@font-face{font-family:"Twemoji Country Flags";unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;src:url(https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2) format("woff2");font-display:swap}
+body.gh #up{display:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Room - Nakhla &amp; Tanne</title><style>
+*{box-sizing:border-box}html{height:auto}body{margin:0;height:auto;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;background:#081009;color:#eaf5ee;font-family:-apple-system,system-ui,Segoe UI,Helvetica,Arial,"Apple Color Emoji","Twemoji Country Flags",sans-serif;min-height:100vh;display:flex;flex-direction:column;padding:2.2vw 2.6vw;gap:1.6vw}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.br{display:flex;align-items:center;gap:1vw}.logo{width:6.4vw;height:5.4vw;background:#F5F2E9;border-radius:.9vw;padding:.35vw .5vw;flex:none}
+.bn{font-size:1.25vw;letter-spacing:.2em;color:#D4AF37;font-weight:800}.bt{font-size:2.1vw;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.clk{display:flex;gap:2.2vw;text-align:right}.clk div{font-size:.95vw;color:#8fa898}.clk b{display:block;font-size:2vw;color:#eaf5ee;font-variant-numeric:tabular-nums}
+.sites{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.4vw;flex:1}
+.p{border-radius:1.6vw;padding:2vw;display:flex;flex-direction:column;gap:1vw;border:2px solid #2c4a35;background:linear-gradient(160deg,#17301f,#0d1812)}
+.p.tw{border-color:#2b4257;background:linear-gradient(160deg,#152536,#0b131b)}.p.tr{border-color:#4a3a78;background:linear-gradient(160deg,#241a3d,#100c18)}.btr{background:#2b2148;color:#c5a8ff}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:2vw;font-weight:800}
+.bd{font-size:.95vw;font-weight:800;padding:.4vw .9vw;border-radius:99px;letter-spacing:.08em}.bl{background:#173f24;color:#5fd17a}.btw{background:#18324a;color:#7cc6f2}
+.nums{display:flex;gap:3vw;align-items:flex-end}.n{font-size:5.2vw;font-weight:800;line-height:1}.n small{font-size:2.4vw;color:#8fa898}
+.lb{font-size:.95vw;color:#8fa898;letter-spacing:.12em;text-transform:uppercase}
+.st{display:inline-block;font-size:1.5vw;font-weight:800;padding:.5vw 1.2vw;border-radius:99px;align-self:flex-start}
+.fan{display:flex;align-items:center;gap:1.2vw;font-size:1.6vw;font-weight:700}.fan svg{width:3.6vw;height:3.6vw}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.sb{height:1vw;border-radius:1vw;background:#0f1a14;overflow:hidden}.sb i{display:block;height:100%;background:linear-gradient(90deg,#5fd17a,#facc15,#ef4444);transition:width .6s}
+.meta{font-size:1vw;color:#8fa898}
+.al{display:flex;gap:1vw;flex-wrap:wrap}.al span{font-size:1.2vw;padding:.7vw 1.1vw;border-radius:.8vw;background:#0f1a14}.al .w{background:#3a2412;color:#ffc58f}.al .i{background:#132a3b;color:#a8dcff}.al .ok{color:#9fe0b0}
+.dlt{font-size:1.15vw;color:#ffe08a;font-weight:700}.dlt.pn{color:#c5a8ff}
+.crw{display:flex;flex-wrap:wrap;gap:.5vw;align-items:center;margin-top:.3vw}.crw .lb{margin-inline-end:.4vw}
+.cc{font-size:1.05vw;font-weight:700;padding:.35vw .8vw;border-radius:99px;background:#0f1a14;border:1px solid #2c4a35;display:inline-flex;gap:.4vw;align-items:center}
+.cc .x{display:none;border:0;background:#4a1414;color:#ffb4b4;border-radius:99px;width:1.4vw;height:1.4vw;font-size:.9vw;cursor:pointer;line-height:1}
+body.adm .cc .x{display:inline-block}.addc{display:none;font-size:1vw;background:#0f1a14;color:#eaf5ee;border:1px dashed #5fd17a;border-radius:99px;padding:.3vw .6vw}body.adm .addc{display:inline-block}
+.lk{font-size:1vw;font-weight:800;border:1px solid #2c4a35;background:#0f1a14;color:#eaf5ee;border-radius:99px;padding:.5vw 1vw;cursor:pointer}body.adm .lk{border-color:#5fd17a;color:#5fd17a}
+.mdl{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}.mdl.op{display:flex}
+.mbx{background:#0f1a14;border:1px solid #2c4a35;border-radius:14px;padding:22px;width:min(90vw,420px);display:flex;flex-direction:column;gap:12px}.mbx b{font-size:20px!important}
+.mbx input{font-size:17px;padding:12px;border-radius:10px;border:1px solid #2c4a35;background:#081009;color:#eaf5ee}.mbx button{font-size:17px;padding:12px;border-radius:10px;border:0;background:#5fd17a;color:#05210f;font-weight:800;cursor:pointer}
+.mbx .er{color:#ff8a80;font-size:14px;min-height:18px}.mbx .vo{font-size:13px}.vo{font-size:.95vw;color:#8fa898}
+.lk{font-size:max(13px,1vw)!important;padding:max(7px,.5vw) max(12px,1vw)!important}.cc{font-size:max(12px,1.05vw)!important;padding:max(4px,.35vw) max(8px,.8vw)!important}
+.cc .x{width:max(20px,1.4vw)!important;height:max(20px,1.4vw)!important;font-size:max(12px,.9vw)!important}.addc{font-size:max(13px,1vw)!important;padding:max(5px,.3vw) max(8px,.6vw)!important}.crw .lb{font-size:max(11px,.9vw)}.vo{font-size:max(11px,.95vw)}
+.flg{height:.85em;vertical-align:-.05em;border-radius:2px;margin-inline-start:.25em}
+a.lk{text-decoration:none;display:inline-block}
+.fc{display:flex;flex-direction:column;gap:.6vw;background:#0f1a14;border:1px solid #2c4a35;border-radius:1vw;padding:.8vw 1vw}
+.fseg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5vw}.fseg button{font-size:max(13px,1vw);font-weight:800;padding:max(7px,.5vw);border-radius:99px;border:1px solid #2c4a35;background:#081009;color:#eaf5ee;cursor:pointer}
+.fseg button.act{background:#5fd17a;color:#05210f;border-color:#5fd17a}
+.fsl{display:flex;align-items:center;gap:.8vw;font-size:max(12px,.95vw);color:#8fa898}.fsl input{flex:1;accent-color:#5fd17a}.fsl b{color:#eaf5ee;min-width:3em;text-align:end}
+body.gh .fc,body.gh #lk{display:none!important}
+.al span.hz{background:#3a1d0a;color:#ffc58a;border:1px solid #f08a3c;font-weight:700}.al span.hz.c{background:#4a1414;color:#ffb4b4;border-color:#ef4444;animation:ublink 1s infinite}@keyframes ublink{50%{border-color:#facc15}}
+.ft{display:flex;justify-content:space-between;font-size:.95vw;color:#6f8a7a}
+</style></head><body>
+<div class="bar"><div class="br"><svg class="logo" viewBox="26 26 148 124" aria-label="Nakhla and Tanne logo: palm and fir rooted into one powered circuit board"><path d="M62 100Q60 78 64 54" stroke="#B8862B" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#B8862B" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M64 54Q48 46 40 58"/><path d="M64 54Q56 36 44 38"/><path d="M64 54Q70 36 82 36"/><path d="M64 54Q80 48 84 60"/></g><path d="M138 32l-14 24h8l-12 18h12l-14 20h40l-14-20h12l-12-18h8z" fill="#0E1A14"/><path d="M92 74q8-8 16 0" stroke="#1F7A45" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86 66q14-14 28 0" stroke="#1F7A45" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="100" cy="80" r="3" fill="#1F7A45"/><rect x="28" y="100" width="144" height="46" rx="7" fill="#16291F" stroke="#2F5A41" stroke-width="2"/><path d="M62 100v14h22M56 100v30h28" stroke="#D4AF37" stroke-width="2.5" fill="none"/><path d="M138 94v20h-22M144 94v36h-28" stroke="#5FD17A" stroke-width="2.5" fill="none"/><g fill="#D4AF37"><circle cx="38" cy="110" r="3"/><circle cx="38" cy="136" r="3"/><circle cx="162" cy="110" r="3"/><circle cx="162" cy="136" r="3"/></g><rect x="84" y="106" width="32" height="32" rx="4" fill="#0B1611" stroke="#fff" stroke-width="2"/><path d="M103 110l-11 14h7l-3 10 12-15h-7z" fill="#FFD60A"/></svg><div><div class="bn">NAKHLA &amp; TANNE AGRITECH</div><div class="bt">SMART FARM &middot; CONTROL ROOM</div></div></div>
+<div style="display:flex;align-items:center;gap:1.6vw"><a class="lk bk" href="./">&larr; App</a><span class="vo" id="vo">View only</span><button class="lk" id="lk" onclick="lockClick()">&#x1F512; Admin</button></div><div class="clk"><div>Jeddah <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/sa.svg" onerror="this.remove()"><b id="cj">--:--</b></div><div>Freiburg <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/de.svg" onerror="this.remove()"><b id="cf">--:--</b></div><div>Troms&oslash; <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/no.svg" onerror="this.remove()"><b id="cx">--:--</b></div></div></div>
+<div class="sites">
+<div class="p"><div class="ph"><span>Jeddah greenhouse <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/sa.svg" onerror="this.remove()"></span><span class="bd bl">&#x25CF; LIVE &middot; NODE JED-01</span></div>
+ <div class="nums"><div><div class="lb">Temperature</div><div class="n"><span id="jt">--</span><small>&deg;C</small></div></div><div><div class="lb">Humidity</div><div class="n"><span id="jh">--</span><small>%</small></div></div></div>
+ <span class="st" id="js">--</span>
+ <div class="fan"><svg id="jfi" viewBox="0 0 100 100"><g fill="#5fd17a"><circle cx="50" cy="50" r="8"/><path d="M50 42C44 20 58 8 66 16 72 22 62 34 54 44Z"/><path d="M58 50C80 44 92 58 84 66 78 72 66 62 56 54Z"/><path d="M50 58C56 80 42 92 34 84 28 78 38 66 46 56Z"/><path d="M42 50C20 56 8 42 16 34 22 28 34 38 44 46Z"/></g></svg><span id="jf">--</span></div><div class="dlt" id="jl"></div>
+ <div class="sb"><i id="jb" style="width:0"></i></div>
+ <div class="fc" id="fc"><div class="fseg"><button data-m="0" onclick="fmode(0)">Auto</button><button data-m="1" onclick="fmode(1)">On</button><button data-m="2" onclick="fmode(2)">Off</button></div>
+ <div class="fsl"><span>Speed</span><input type="range" min="35" max="100" step="5" id="fsr" oninput="$('fsv').textContent=this.value+'%';fms(this.value,0)" onchange="fms(this.value,1)"><b id="fsv">--</b></div></div><div class="meta" id="jm">Real sensor on the PCB &middot; last 5 minutes</div><div class="crw"><span class="lb">Crops</span><span id="cr0"></span><select class="addc" onchange="addCrop(0,this)"><option value="">+ add crop</option></select></div><div style="flex:1;position:relative;min-height:6vw"><canvas id="cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div></div>
+<div class="p tw"><div class="ph"><span>Freiburg greenhouse <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/de.svg" onerror="this.remove()"></span><span class="bd btw">&#x25C6; TWIN &middot; FRB-01</span></div>
+ <div class="nums"><div><div class="lb">Temperature</div><div class="n"><span id="ft">--</span><small>&deg;C</small></div></div><div><div class="lb">Humidity</div><div class="n"><span id="fh">--</span><small>%</small></div></div></div>
+ <span class="st" id="fs">--</span>
+ <div class="fan"><svg id="ffi" viewBox="0 0 100 100"><g fill="#7cc6f2"><circle cx="50" cy="50" r="8"/><path d="M50 42C44 20 58 8 66 16 72 22 62 34 54 44Z"/><path d="M58 50C80 44 92 58 84 66 78 72 66 62 56 54Z"/><path d="M50 58C56 80 42 92 34 84 28 78 38 66 46 56Z"/><path d="M42 50C20 56 8 42 16 34 22 28 34 38 44 46Z"/></g></svg><span id="ff">--</span></div><div class="dlt" id="fl"></div>
+ <div class="sb"><i id="fb" style="width:0"></i></div>
+ <div class="fc"><div class="fseg" id="ts1"><button data-m="0" onclick="tmode(1,0)">Auto</button><button data-m="1" onclick="tmode(1,1)">On</button><button data-m="2" onclick="tmode(1,2)">Off</button></div>
+ <div class="fsl"><span>Speed</span><input type="range" min="35" max="100" step="5" id="tr1" oninput="$('tv1').textContent=this.value+'%';tms(1,this.value,0)" onchange="tms(1,this.value,1)"><b id="tv1">--</b></div></div><div class="meta">Simulated: live Freiburg weather + the same control logic</div><div class="crw"><span class="lb">Crops</span><span id="cr1"></span><select class="addc" onchange="addCrop(1,this)"><option value="">+ add crop</option></select></div><div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="lb">Difference to Jeddah</div><div class="n" style="font-size:3.2vw" id="fd">--</div></div></div>
+<div class="p tr"><div class="ph"><span>Troms&oslash; greenhouse <img class="flg" alt="" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/no.svg" onerror="this.remove()"></span><span class="bd btr">&#x25C6; TWIN &middot; TRO-01</span></div>
+ <div class="nums"><div><div class="lb">Temperature</div><div class="n"><span id="xt">--</span><small>&deg;C</small></div></div><div><div class="lb">Humidity</div><div class="n"><span id="xh">--</span><small>%</small></div></div></div>
+ <span class="st" id="xs">--</span>
+ <div class="fan"><svg id="xfi" viewBox="0 0 100 100"><g fill="#c5a8ff"><circle cx="50" cy="50" r="8"/><path d="M50 42C44 20 58 8 66 16 72 22 62 34 54 44Z"/><path d="M58 50C80 44 92 58 84 66 78 72 66 62 56 54Z"/><path d="M50 58C56 80 42 92 34 84 28 78 38 66 46 56Z"/><path d="M42 50C20 56 8 42 16 34 22 28 34 38 44 46Z"/></g></svg><span id="xf">--</span></div><div class="dlt" id="xl"></div>
+ <div class="sb"><i id="xb" style="width:0"></i></div>
+ <div class="fc"><div class="fseg" id="ts2"><button data-m="0" onclick="tmode(2,0)">Auto</button><button data-m="1" onclick="tmode(2,1)">On</button><button data-m="2" onclick="tmode(2,2)">Off</button></div>
+ <div class="fsl"><span>Speed</span><input type="range" min="35" max="100" step="5" id="tr2" oninput="$('tv2').textContent=this.value+'%';tms(2,this.value,0)" onchange="tms(2,this.value,1)"><b id="tv2">--</b></div></div><div class="meta">Simulated: live Troms&oslash; weather + the same control logic</div><div class="crw"><span class="lb">Crops</span><span id="cr2"></span><select class="addc" onchange="addCrop(2,this)"><option value="">+ add crop</option></select></div><div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="lb">Difference to Jeddah</div><div class="n" style="font-size:3.2vw" id="xd">--</div></div></div>
+</div>
+<div class="al" id="al"></div>
+<div class="mdl" id="mdl"><div class="mbx"><b style="font-size:1.4vw">&#x1F512; Admin login</b><span class="vo">Needed to add, edit or delete crops. Viewing is open to everyone.</span>
+<input id="au" placeholder="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"><input id="ap" type="password" placeholder="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key=='Enter')login()">
+<div class="er" id="aer"></div><button onclick="login()">Log in</button><button onclick="$('mdl').classList.remove('op')" style="background:#24362c;color:#eaf5ee">Cancel</button></div></div>
+<div class="ft"><span>EEEE 207 &middot; Team 5 &middot; University of Jeddah</span><span id="up"></span></div>
+<script>
+var L=null,W={},H=[],COL={"COLD":"#3b82f6","COLD/NORMAL":"#38bdf8","NORMAL":"#22c55e","NORMAL/WARM":"#a3e635","WARM":"#facc15","WARM/HOT":"#fb923c","HOT":"#ef4444"};
+function $(i){return document.getElementById(i)}
+function tst(t){return t<16?'COLD':t<20?'COLD/NORMAL':t<23?'NORMAL':t<25?'NORMAL/WARM':t<27.5?'WARM':t<29?'WARM/HOT':'HOT'}
+function pill(e,s){e.textContent=s;e.style.background=COL[s]||'#334';e.style.color=(s=='NORMAL/WARM'||s=='WARM')?'#222':'#fff'}
+function fan(i,svg,bar,on,sp,extra){$(i).textContent=(on?'Fan '+sp+'%':'Fan off')+(extra||'');$(bar).style.width=(on?sp:0)+'%';var f=$(svg);f.classList.toggle('spin',on);f.style.animationDuration=(on?(2.2-sp/60):1)+'s'}
+function dec(){var d=(Date.now()/864e5)-10957.5,r=Math.PI/180,g=(357.529+0.98560028*d)*r,q=280.459+0.98564736*d,L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*r,e=(23.439-0.00000036*d)*r;return Math.asin(Math.sin(e)*Math.sin(L))}
+function dl(lat){var x=-Math.tan(lat*Math.PI/180)*Math.tan(dec());return x>=1?0:x<=-1?24:2*Math.acos(x)*180/Math.PI/15}
+function lights(al){[['jl',21.49,'Jeddah'],['fl',47.99,'Freiburg'],['xl',69.65,'Tromsø']].forEach(function(c){var h=dl(c[1]),e=$(c[0]);e.textContent='☀️ Daylight '+(h<0.1?'0':h.toFixed(1))+' h · '+(h<0.1?'POLAR NIGHT – full grow lights':h<10?'grow lights: supplement':'natural light OK');e.className='dlt'+(h<0.1?' pn':'');if(h<0.1)al.push(['w','🌑 '+c[2]+': polar night – grow lights on'])})}
+var CR=[['',''],['\u{1F345}','Tomato'],['\u{1F353}','Strawberry'],['\u{1F34A}','Orange'],['\u{1F33F}','Basil'],['\u{1F351}','Peach'],['\u{1F334}','Date palm'],['\u{1F96D}','Mango'],['\u{1F347}','Grapes'],['\u{1F352}','Cherry'],['\u{1FAD0}','Blueberry']],ADM=null;
+function lockClick(){if(ADM){ADM=null;document.body.classList.remove('adm');$('lk').innerHTML='\u{1F512} Admin';$('vo').textContent='View only';return}$('aer').textContent='';$('mdl').classList.add('op');$('au').focus()}
+function login(){var u=$('au').value.trim().toLowerCase(),p=$('ap').value.trim();fetch('/admin?check=1&u='+encodeURIComponent(u)+'&p='+encodeURIComponent(p)).then(function(r){if(r.ok){ADM={u:u,p:p};$('ap').value='';document.body.classList.add('adm');$('mdl').classList.remove('op');$('lk').innerHTML='\u{1F513} Log out';$('vo').textContent='Admin mode · editing crops';crops(true)}else $('aer').textContent='Wrong username or password'}).catch(function(){$('aer').textContent='Board not reachable'})}
+function listOf(k){var s=(L&&L.cr)?L.cr[k]:'';return s?s.split(',').map(Number).filter(function(i){return i>0&&i<CR.length}):[]}
+function saveCrops(k,a){if(!ADM)return;fetch('/admin?u='+encodeURIComponent(ADM.u)+'&p='+encodeURIComponent(ADM.p)+'&s='+k+'&cr='+a.join(',')).then(function(r){if(!r.ok){$('vo').textContent='Not saved';return}L.cr[k]=a.join(',');crops(true);get()})}
+function delCrop(k,i){var a=listOf(k);a.splice(i,1);saveCrops(k,a)}
+function addCrop(k,sel){var v=+sel.value;sel.value='';if(!v)return;var a=listOf(k);if(a.indexOf(v)<0&&a.length<6){a.push(v);saveCrops(k,a)}}
+var CRK='';function crops(force){if(!L||!L.cr)return;var key=L.cr.join('|')+(ADM?'a':'');if(key==CRK&&!force)return;CRK=key;
+ [0,1,2].forEach(function(k){var a=listOf(k),h='';a.forEach(function(ci,i){h+='<span class="cc">'+CR[ci][0]+' '+CR[ci][1]+'<button class="x" title="delete" onclick="delCrop('+k+','+i+')">✕</button></span> '});$('cr'+k).innerHTML=h||'<span class="vo">none</span>';
+  var sel=document.querySelectorAll('.addc')[k],o='<option value="">+ add crop</option>';CR.forEach(function(c,i){if(i&&a.indexOf(i)<0)o+='<option value="'+i+'">'+c[0]+' '+c[1]+'</option>'});sel.innerHTML=o})}
+var FL=0,FB=0;function fmode(m){if(FB)return;fetch('/cmd?mode='+m).then(function(){get()}).catch(function(){});if(L){L.mode=m;fui()}}
+function fms(v,fin){var n=Date.now();if(!fin&&n-FL<350)return;FL=n;fetch('/cmd?mode=1&ms='+v).catch(function(){});if(L){L.mode=1;L.ms=+v;fui()}}
+function fui(){if(!L||L.mode==null)return;document.querySelectorAll('#fc .fseg button').forEach(function(b){b.classList.toggle('act',+b.getAttribute('data-m')==L.mode)});var r=$('fsr');if(document.activeElement!==r){var v=L.mode==0?(L.fan?L.sp:35):(L.ms||60);r.value=v;$('fsv').textContent=v+'%'}
+ [1,2].forEach(function(i){var t=(L.tf&&L.tf[i-1])||[0,60];document.querySelectorAll('#ts'+i+' button').forEach(function(b){b.classList.toggle('act',+b.getAttribute('data-m')==t[0])});var q=$('tr'+i);if(document.activeElement!==q){q.value=t[0]==1?t[1]:(TSP[i]||35);$('tv'+i).textContent=q.value+'%'}})}
+var TL=0,TSP={};function tmode(i,m){fetch('/cmd?tw='+i+'&tm='+m).then(function(){get()}).catch(function(){});if(L){L.tf=L.tf||[[0,60],[0,60]];L.tf[i-1][0]=m;draw()}}
+function tms(i,v,fin){var n=Date.now();if(!fin&&n-TL<350)return;TL=n;fetch('/cmd?tw='+i+'&tm=1&tms='+v).catch(function(){});if(L){L.tf=L.tf||[[0,60],[0,60]];L.tf[i-1]=[1,+v];draw()}}
+var HZT={"f_h": "Risks", "h_storm": "⛈️ {c}: thunderstorm – secure vents, protect power & board", "h_wind": "🌪️ {c}: storm winds {w} km/h – close vents, check roof panels", "h_windw": "💨 {c}: strong wind {w} km/h – greenhouse damage risk", "h_dust": "🏜️ {c}: dust-storm risk (wind {w} km/h) – close vents, protect the fan", "h_frost": "🥶 {c}: frost {t}°C outside – heating must not fail", "h_snow": "❄️ {c}: snowfall – check roof snow load", "h_rain": "🌊 {c}: heavy rain – flood & leak risk", "h_heat": "🔥 {c}: heatwave {t}°C outside – max cooling, shade nets", "h_fog": "🌫️ {c}: fog – very low light for plants", "h_mould": "🍄 {c}: mould & fungus risk – humidity {h}%", "h_gheat": "🔥 {c} greenhouse {t}°C – heat-stress danger for crops"};function fmt(s,o){return s.replace(/\{(\w)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
+function hazards(k,nm,w,al,T2){if(!w)return;var t=w.temperature_2m,c=w.weather_code,wi=w.wind_speed_10m,o={c:nm,t:t!=null?t.toFixed(1):'',w:wi!=null?Math.round(wi):''};
+ if(c>=95)al.push(['c',k,fmt(T2('h_storm'),o),'h']);
+ if(wi>=60)al.push(['c',k,fmt(T2('h_wind'),o),'h']);else if(k=='j'&&wi>=35)al.push(['w',k,fmt(T2('h_dust'),o),'h']);else if(wi>=40)al.push(['w',k,fmt(T2('h_windw'),o),'h']);
+ if(t<=0)al.push(['c',k,fmt(T2('h_frost'),o),'h']);if(t>=40)al.push(['c',k,fmt(T2('h_heat'),o),'h']);
+ if((c>=71&&c<=77)||c==85||c==86)al.push(['w',k,fmt(T2('h_snow'),o),'h']);if(c==65||c==67||c==82)al.push(['w',k,fmt(T2('h_rain'),o),'h']);if(c==45||c==48)al.push(['i',k,fmt(T2('h_fog'),o),'h'])}
+function draw(){var al=[];lights(al);crops();fui();var hz=[];if(L&&L.wx){[['j','Jeddah',0],['f','Freiburg',1],['t','Troms\u00F8',2]].forEach(function(q){var a=L.wx[q[2]];if(a)hazards(q[0],q[1],{temperature_2m:a[0],relative_humidity_2m:a[1],weather_code:a[2],wind_speed_10m:a[3]},hz,function(k){return HZT[k]})});if(L.h>=85)hz.push(['w','j',fmt(HZT.h_mould,{c:'Jeddah',h:L.h.toFixed(0)}),'h']);if(L.t>=35)hz.push(['c','j',fmt(HZT.h_gheat,{c:'Jeddah',t:L.t.toFixed(1)}),'h'])}hz.forEach(function(a){al.push([a[0]=='c'?'hz c':'hz',a[2]])});
+ if(L){$('jt').textContent=L.t.toFixed(1);$('jh').textContent=L.h.toFixed(0);pill($('js'),L.ts);fan('jf','jfi','jb',L.fan==1,L.sp,L.demo?' (demo)':'');
+  if(L.t>=29)al.push(['w','\u26A0\uFE0F Jeddah HOT '+L.t.toFixed(1)+'\u00B0C \u2013 fan '+L.sp+'%']);else if(L.hot&&L.fan)al.push(['w','\u26A0\uFE0F Jeddah warm '+L.t.toFixed(1)+'\u00B0C \u2013 cooling '+L.sp+'%']);
+  if(L.wet)al.push(['w','\u26A0\uFE0F Jeddah humidity '+L.h.toFixed(0)+'% \u2013 ventilating']);
+  $('up').textContent='Node uptime '+Math.floor(L.up/60)+' min \u00B7 fan energy '+L.wh.toFixed(3)+' Wh'}
+ [['f','Freiburg'],['x','Troms\u00F8']].forEach(function(s){var w=W&&W[s[0]],p=s[0];if(!(w&&L))return;var t=w.temperature_2m,h=w.relative_humidity_2m,hot=t>=L.on,wet=h>=L.rh;
+  var sp=Math.max(hot?Math.min(100,Math.max(40,Math.round(40+(t-L.on)*12))):0,wet?Math.min(100,Math.max(50,Math.round(50+(h-L.rh)*5))):0),ti=p=='f'?1:2,tf=(L.tf&&L.tf[ti-1])||[0,60];TSP[ti]=sp||35;if(tf[0]==1)sp=tf[1];else if(tf[0]==2)sp=0;
+  $(p+'t').textContent=t.toFixed(1);var df=t-L.t;$(p+'d').textContent=(df>=0?'+':'')+df.toFixed(1)+'\u00B0C';$(p+'d').style.color=df>=0?'#fb923c':'#7cc6f2';$(p+'h').textContent=h.toFixed(0);pill($(p+'s'),tst(t));fan(p+'f',p+'fi',p+'b',sp>0,sp,(tf[0]?' (manual)':'')+(t<16?' \u00B7 heater needed':''));
+  if(t<16)al.push(['i','\u2139\uFE0F '+s[1]+' cold '+t.toFixed(1)+'\u00B0C \u2013 heating recommended']);
+  if(wet)al.push(['i','\u2139\uFE0F '+s[1]+' humidity '+h.toFixed(0)+'% \u2013 ventilating '+sp+'%'])});
+ var s='';al.forEach(function(a){s+='<span class="'+a[0]+'">'+a[1]+'</span>'});$('al').innerHTML=s||'<span class="ok">\u2705 All sites normal</span>'}
+function chart(){var c=$('cv'),r=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;var x=c.getContext('2d');x.scale(r,r);if(H.length<2)return;var lo=Math.min.apply(null,H)-1,hi=Math.max.apply(null,H)+1;x.strokeStyle='#5fd17a';x.lineWidth=3;x.beginPath();H.forEach(function(v,i){var px=w*i/149,py=h-(v-lo)/(hi-lo)*h;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+function get(){fetch('/data').then(function(r){return r.json()}).then(function(d){L=d;if(d.wx){[['f',1],['x',2]].forEach(function(q){var w=d.wx[q[1]];if(w&&!(W[q[0]]&&!W[q[0]].esp))W[q[0]]={temperature_2m:w[0],relative_humidity_2m:w[1],esp:1}})}H.push(d.t);if(H.length>150)H.shift();draw();chart()}).catch(function(){})}
+function wx(){[['f',47.99,7.85],['x',69.65,18.96]].forEach(function(q){fetch('https://api.open-meteo.com/v1/forecast?latitude='+q[1]+'&longitude='+q[2]+'&current=temperature_2m,relative_humidity_2m&timezone=auto').then(function(r){return r.json()}).then(function(j){W[q[0]]=j.current;draw()}).catch(function(){})})}
+function clk(){function f(z){try{return new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){return '--'}}$('cj').textContent=f('Asia/Riyadh');$('cf').textContent=f('Europe/Berlin');$('cx').textContent=f('Europe/Oslo')}
+get();wx();clk();setInterval(get,2000);setInterval(clk,1000);setInterval(wx,600000);
+</script></body></html>

@@ -406,7 +406,7 @@ var GN={s:null,L:'en',o:{}};
 function gClock(z){try{return new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z})}catch(e){return ''}}
 function setMap(o){var e=function(i){return document.getElementById(i)};if(!e('gJn'))return;GN.o=o;var L=o.lang||'en';GN.L=L;try{thmDir(L)}catch(e){}
  var t={en:['Jeddah','Freiburg','Tromsø','SAUDI ARABIA','GERMANY','NORWAY','Mediterranean','LIVE · JED-01','TWIN · FRB-01','TWIN · TRO-01','⇄ 4,056 + 5,524 km · 3 sites','UTC'],
-  ar:['جدة','فرايبورغ','ترومسو','السعودية','ألمانيا','النرويج','البحر المتوسط','مباشر · JED-01','توأم · FRB-01','توأم · TRO-01','⁧⇄ 4,056 + 5,524 كم · 3 مواقع⁩','UTC'],
+  ar:['جدة','فرايبورغ','ترومسو','السعودية','ألمانيا','النرويج','البحر المتوسط','مباشر · JED-01','توأم · FRB-01','توأم · TRO-01','⇄ كم‎ 5,524 + 4,056 · مواقع‎ 3','UTC'],
   de:['Dschidda','Freiburg','Tromsø','SAUDI-ARABIEN','DEUTSCHLAND','NORWEGEN','Mittelmeer','LIVE · JED-01','ZWILLING · FRB-01','ZWILLING · TRO-01','⇄ 4.056 + 5.524 km · 3 Standorte','UTC']}[L]||[];
  ['gJn','gFn','gTn','gSAn','gDEn','gNOn','gMED','gJs','gFs','gTs','gKm'].forEach(function(id,i){var fg=id=='gJn'?'\uD83C\uDDF8\uD83C\uDDE6':id=='gFn'?'\uD83C\uDDE9\uD83C\uDDEA':id=='gTn'?'\uD83C\uDDF3\uD83C\uDDF4':'';if(e(id))e(id).textContent=fg?(L=='ar'?fg+' '+t[i]:t[i]+' '+fg):t[i]});
  var ts=document.querySelectorAll('.wmap text');for(var k=0;k<ts.length;k++){ts[k].style.letterSpacing=L=='ar'?'0':'';ts[k].style.fontStyle=L=='ar'?'normal':''}

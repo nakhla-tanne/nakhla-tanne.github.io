@@ -141,7 +141,7 @@ html[dir=rtl] .bd{letter-spacing:0}
 .vo,.lk{white-space:nowrap}
 </style>
 <script>(function(){
-var LG='en';try{LG=localStorage.getItem('sfl')||'en'}catch(e){}if(['en','ar','de'].indexOf(LG)<0)LG='en';
+var LG='en';try{LG=localStorage.getItem('sfL')||localStorage.getItem('sfl')||'en'}catch(e){}if(['en','ar','de'].indexOf(LG)<0)LG='en';
 var CITY={ar:{'Jeddah':'جدة','Freiburg':'فرايبورغ','Tromsø':'ترومسو'},de:{'Jeddah':'Dschidda','Freiburg':'Freiburg','Tromsø':'Tromsø'}};
 var EX={
 ar:{'SMART FARM · CONTROL ROOM':'SMART FARM · غرفة التحكم','← App':'التطبيق →','View only':'عرض فقط','View only · control on site':'عرض فقط · التحكم من الموقع','🔒 Admin':'المشرف 🔒','🔓 Log out':'تسجيل الخروج 🔓','Admin mode · editing crops':'وضع المشرف · تعديل المحاصيل',
@@ -211,7 +211,7 @@ var ph={au:{en:'username',ar:'اسم المستخدم',de:'Benutzername'},ap:{en
 document.documentElement.lang=LG;document.documentElement.dir=LG=='ar'?'rtl':'ltr';document.title=LG=='ar'?'غرفة التحكم - نخلة وتانه':LG=='de'?'Leitstand - Nakhla & Tanne':'Control Room - Nakhla & Tanne';
 var bs=document.querySelectorAll('.lg button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-l')==LG);busy=0}
 var pend=0;function sched(){if(busy||pend)return;pend=1;setTimeout(function(){pend=0;run()},0)}
-window.setLang=function(l){LG=l;try{localStorage.setItem('sfl',l)}catch(e){}run();try{chart()}catch(e){}};
+window.setLang=function(l){LG=l;try{localStorage.setItem('sfl',l);localStorage.setItem('sfL',l)}catch(e){}run();try{chart()}catch(e){}};
 var bt=document.querySelector('.bt');if(bt){var g=document.createElement('div');g.className='lg';g.innerHTML='<button data-l="en" onclick="setLang(\'en\')">English</button><button data-l="ar" onclick="setLang(\'ar\')">العربية</button><button data-l="de" onclick="setLang(\'de\')">Deutsch</button>';bt.parentNode.appendChild(g)}
 new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,0);

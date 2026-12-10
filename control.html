@@ -130,4 +130,90 @@ function get(){fetch('/data').then(function(r){return r.json()}).then(function(d
 function wx(){[['f',47.99,7.85],['x',69.65,18.96]].forEach(function(q){fetch('https://api.open-meteo.com/v1/forecast?latitude='+q[1]+'&longitude='+q[2]+'&current=temperature_2m,relative_humidity_2m&timezone=auto').then(function(r){return r.json()}).then(function(j){W[q[0]]=j.current;draw()}).catch(function(){})})}
 function clk(){function f(z){try{return new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){return '--'}}$('cj').textContent=f('Asia/Riyadh');$('cf').textContent=f('Europe/Berlin');$('cx').textContent=f('Europe/Oslo')}
 get();wx();clk();setInterval(get,2000);setInterval(clk,1000);setInterval(wx,600000);
-</script></body></html>
+</script><style>
+.lg{display:inline-flex;margin-top:.5vw;gap:4px;background:#0f1a14;border:1px solid #2c4a35;border-radius:99px;padding:3px}
+.lg button{font-size:max(12px,.9vw);font-weight:800;border:0;border-radius:99px;padding:max(5px,.35vw) max(10px,.8vw);background:transparent;color:#8fa898;cursor:pointer;font-family:inherit}
+.lg button.on{background:#5fd17a;color:#05210f}
+.n,.clk b,#fd,#xd,.fsl b{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .clk{text-align:left}
+html[dir=rtl] .lb{letter-spacing:0}
+html[dir=rtl] .bd{letter-spacing:0}
+.vo,.lk{white-space:nowrap}
+</style>
+<script>(function(){
+var LG='en';try{LG=localStorage.getItem('sfl')||'en'}catch(e){}if(['en','ar','de'].indexOf(LG)<0)LG='en';
+var CITY={ar:{'Jeddah':'جدة','Freiburg':'فرايبورغ','Tromsø':'ترومسو'},de:{'Jeddah':'Dschidda','Freiburg':'Freiburg','Tromsø':'Tromsø'}};
+var EX={
+ar:{'SMART FARM · CONTROL ROOM':'SMART FARM · غرفة التحكم','← App':'التطبيق →','View only':'عرض فقط','View only · control on site':'عرض فقط · التحكم من الموقع','🔒 Admin':'المشرف 🔒','🔓 Log out':'تسجيل الخروج 🔓','Admin mode · editing crops':'وضع المشرف · تعديل المحاصيل',
+'Jeddah greenhouse':'بيت جدة المحمي','Freiburg greenhouse':'بيت فرايبورغ المحمي','Tromsø greenhouse':'بيت ترومسو المحمي',
+'● LIVE · NODE JED-01':'مباشر · JED-01 ●','◆ TWIN · FRB-01':'توأم · FRB-01 ◆','◆ TWIN · TRO-01':'توأم · TRO-01 ◆',
+'Temperature':'الحرارة','Humidity':'الرطوبة','Auto':'تلقائي','On':'تشغيل','Off':'إيقاف','Speed':'السرعة','Crops':'المحاصيل','+ add crop':'إضافة محصول +','none':'لا يوجد',
+'Real sensor on the PCB · last 5 minutes':'حساس حقيقي على اللوحة · آخر 5 دقائق','Simulated: live Freiburg weather + the same control logic':'محاكاة: طقس فرايبورغ المباشر + نفس منطق التحكم','Simulated: live Tromsø weather + the same control logic':'محاكاة: طقس ترومسو المباشر + نفس منطق التحكم',
+'Difference to Jeddah':'الفرق عن جدة','🔒 Admin login':'دخول المشرف 🔒','Needed to add, edit or delete crops. Viewing is open to everyone.':'مطلوب لإضافة المحاصيل أو تعديلها أو حذفها. المشاهدة متاحة للجميع.',
+'Log in':'دخول','Cancel':'إلغاء','Wrong username or password':'اسم المستخدم أو كلمة المرور غير صحيحة','Board not reachable':'البورد غير متصل','Not saved':'لم يُحفظ',
+'EEEE 207 · Team 5 · University of Jeddah':'EEEE 207 · الفريق 5 · جامعة جدة','✅ All sites normal':'كل المواقع طبيعية ✅',
+'COLD':'بارد','COLD/NORMAL':'بارد/معتدل','NORMAL':'معتدل','NORMAL/WARM':'معتدل/دافئ','WARM':'دافئ','WARM/HOT':'دافئ/حار','HOT':'حار',
+'POLAR NIGHT – full grow lights':'ليل قطبي – إضاءة نمو كاملة','grow lights: supplement':'إضاءة النمو: دعم','natural light OK':'الضوء الطبيعي كافٍ',
+'Tomato':'طماطم','Strawberry':'فراولة','Orange':'برتقال','Basil':'ريحان','Peach':'خوخ','Date palm':'نخلة تمر','Mango':'مانجو','Grapes':'عنب','Cherry':'كرز','Blueberry':'توت أزرق'},
+de:{'SMART FARM · CONTROL ROOM':'SMART FARM · LEITSTAND','← App':'← App','View only':'Nur Ansicht','View only · control on site':'Nur Ansicht · Steuerung vor Ort','🔒 Admin':'Admin 🔒','🔓 Log out':'Abmelden 🔓','Admin mode · editing crops':'Admin-Modus · Pflanzen bearbeiten',
+'Jeddah greenhouse':'Gewächshaus Dschidda','Freiburg greenhouse':'Gewächshaus Freiburg','Tromsø greenhouse':'Gewächshaus Tromsø',
+'● LIVE · NODE JED-01':'LIVE · KNOTEN JED-01 ●','◆ TWIN · FRB-01':'ZWILLING · FRB-01 ◆','◆ TWIN · TRO-01':'ZWILLING · TRO-01 ◆',
+'Temperature':'Temperatur','Humidity':'Luftfeuchte','Auto':'Auto','On':'An','Off':'Aus','Speed':'Drehzahl','Crops':'Pflanzen','+ add crop':'Pflanze hinzufügen +','none':'keine',
+'Real sensor on the PCB · last 5 minutes':'Echter Sensor auf der Platine · letzte 5 Minuten','Simulated: live Freiburg weather + the same control logic':'Simuliert: Live-Wetter Freiburg + dieselbe Regelung','Simulated: live Tromsø weather + the same control logic':'Simuliert: Live-Wetter Tromsø + dieselbe Regelung',
+'Difference to Jeddah':'Unterschied zu Dschidda','🔒 Admin login':'Admin-Login 🔒','Needed to add, edit or delete crops. Viewing is open to everyone.':'Nötig zum Hinzufügen, Ändern oder Löschen von Pflanzen. Ansehen ist für alle offen.',
+'Log in':'Anmelden','Cancel':'Abbrechen','Wrong username or password':'Benutzername oder Passwort falsch','Board not reachable':'Platine nicht erreichbar','Not saved':'Nicht gespeichert',
+'EEEE 207 · Team 5 · University of Jeddah':'EEEE 207 · Team 5 · Universität Dschidda','✅ All sites normal':'Alle Standorte normal ✅',
+'COLD':'KALT','COLD/NORMAL':'KALT/NORMAL','NORMAL':'NORMAL','NORMAL/WARM':'NORMAL/WARM','WARM':'WARM','WARM/HOT':'WARM/HEISS','HOT':'HEISS',
+'POLAR NIGHT – full grow lights':'POLARNACHT – volle Pflanzenbeleuchtung','grow lights: supplement':'Pflanzenlicht: ergänzen','natural light OK':'Tageslicht reicht',
+'Tomato':'Tomate','Strawberry':'Erdbeere','Orange':'Orange','Basil':'Basilikum','Peach':'Pfirsich','Date palm':'Dattelpalme','Mango':'Mango','Grapes':'Trauben','Cherry':'Kirsche','Blueberry':'Heidelbeere'}};
+var C='(Jeddah|Freiburg|Tromsø)',N='(-?[\\d.]+)';
+var RX={
+ar:[[/^Fan off(.*)$/,function(m){return 'المروحة طافية'+ext(m[1])}],[/^Fan (\d+)%(.*)$/,function(m){return 'المروحة '+m[1]+'%'+ext(m[2])}],
+[/^☀️ Daylight ([\d.]+) h · (.*)$/,function(m){return 'ضوء النهار '+m[1]+' س · '+(EX.ar[m[2]]||m[2])+' ☀️'}],
+[new RegExp('^🌑 '+C+': polar night – grow lights on$'),function(m){return c(m[1])+': ليل قطبي – إضاءة النمو تعمل 🌑'}],
+[new RegExp('^⚠️ Jeddah HOT '+N+'°C – fan (\\d+)%$'),function(m){return 'جدة حار '+m[1]+'°C – المروحة '+m[2]+'% ⚠️'}],
+[new RegExp('^⚠️ Jeddah warm '+N+'°C – cooling (\\d+)%$'),function(m){return 'جدة دافئ '+m[1]+'°C – تبريد '+m[2]+'% ⚠️'}],
+[new RegExp('^⚠️ Jeddah humidity (\\d+)% – ventilating$'),function(m){return 'رطوبة جدة '+m[1]+'% – تهوية ⚠️'}],
+[new RegExp('^ℹ️ '+C+' cold '+N+'°C – heating recommended$'),function(m){return c(m[1])+' بارد '+m[2]+'°C – يُنصح بالتدفئة ℹ️'}],
+[new RegExp('^ℹ️ '+C+' humidity (\\d+)% – ventilating (\\d+)%$'),function(m){return 'رطوبة '+c(m[1])+' '+m[2]+'% – تهوية '+m[3]+'% ℹ️'}],
+[/^Node uptime (\d+) min · fan energy ([\d.]+) Wh$/,function(m){return 'تشغيل البورد '+m[1]+' د · طاقة المروحة '+m[2]+' Wh'}],
+[/^(\S+) (Tomato|Strawberry|Orange|Basil|Peach|Date palm|Mango|Grapes|Cherry|Blueberry)$/,function(m){return EX.ar[m[2]]+' '+m[1]}]],
+de:[[/^Fan off(.*)$/,function(m){return 'Lüfter aus'+ext(m[1])}],[/^Fan (\d+)%(.*)$/,function(m){return 'Lüfter '+m[1]+'%'+ext(m[2])}],
+[/^☀️ Daylight ([\d.]+) h · (.*)$/,function(m){return 'Tageslicht '+m[1]+' h · '+(EX.de[m[2]]||m[2])+' ☀️'}],
+[new RegExp('^🌑 '+C+': polar night – grow lights on$'),function(m){return c(m[1])+': Polarnacht – Pflanzenlicht an 🌑'}],
+[new RegExp('^⚠️ Jeddah HOT '+N+'°C – fan (\\d+)%$'),function(m){return 'Dschidda HEISS '+m[1]+'°C – Lüfter '+m[2]+'% ⚠️'}],
+[new RegExp('^⚠️ Jeddah warm '+N+'°C – cooling (\\d+)%$'),function(m){return 'Dschidda warm '+m[1]+'°C – Kühlung '+m[2]+'% ⚠️'}],
+[new RegExp('^⚠️ Jeddah humidity (\\d+)% – ventilating$'),function(m){return 'Dschidda Luftfeuchte '+m[1]+'% – Lüftung ⚠️'}],
+[new RegExp('^ℹ️ '+C+' cold '+N+'°C – heating recommended$'),function(m){return c(m[1])+' kalt '+m[2]+'°C – Heizung empfohlen ℹ️'}],
+[new RegExp('^ℹ️ '+C+' humidity (\\d+)% – ventilating (\\d+)%$'),function(m){return c(m[1])+' Luftfeuchte '+m[2]+'% – Lüftung '+m[3]+'% ℹ️'}],
+[/^Node uptime (\d+) min · fan energy ([\d.]+) Wh$/,function(m){return 'Laufzeit '+m[1]+' min · Lüfterenergie '+m[2]+' Wh'}],
+[/^(\S+) (Tomato|Strawberry|Orange|Basil|Peach|Date palm|Mango|Grapes|Cherry|Blueberry)$/,function(m){return EX.de[m[2]]+' '+m[1]}]]};
+var HZ={
+'thunderstorm – secure vents, protect power & board':['⛈️',{ar:'عاصفة رعدية – أمّن فتحات التهوية واحمِ الكهرباء والبورد',de:'Gewitter – Lüftung sichern, Strom & Platine schützen'}],
+'storm winds (\\d+) km/h – close vents, check roof panels':['🌪️',{ar:'رياح عاصفة $1 كم/س – أغلق التهوية وافحص ألواح السقف',de:'Sturmböen $1 km/h – Lüftung schließen, Dach prüfen'}],
+'strong wind (\\d+) km/h – greenhouse damage risk':['💨',{ar:'رياح قوية $1 كم/س – خطر تضرر البيت المحمي',de:'starker Wind $1 km/h – Schadensrisiko'}],
+'dust-storm risk \\(wind (\\d+) km/h\\) – close vents, protect the fan':['🏜️',{ar:'خطر عاصفة غبار (رياح $1 كم/س) – أغلق التهوية واحمِ المروحة',de:'Staubsturm-Gefahr (Wind $1 km/h) – Lüftung schließen, Lüfter schützen'}],
+'frost (-?[\\d.]+)°C outside – heating must not fail':['🥶',{ar:'صقيع $1°C بالخارج – التدفئة لازم ما تتعطل',de:'Frost $1°C draußen – Heizung darf nicht ausfallen'}],
+'snowfall – check roof snow load':['❄️',{ar:'تساقط ثلوج – افحص حمل الثلج على السقف',de:'Schneefall – Schneelast auf dem Dach prüfen'}],
+'heavy rain – flood & leak risk':['🌊',{ar:'أمطار غزيرة – خطر سيول وتسرب',de:'Starkregen – Überflutungs- & Leckgefahr'}],
+'heatwave (-?[\\d.]+)°C outside – max cooling, shade nets':['🔥',{ar:'موجة حر $1°C بالخارج – تبريد أقصى وشبك تظليل',de:'Hitzewelle $1°C draußen – maximale Kühlung, Schattennetze'}],
+'fog – very low light for plants':['🌫️',{ar:'ضباب – إضاءة ضعيفة جداً للنباتات',de:'Nebel – sehr wenig Licht für Pflanzen'}],
+'mould & fungus risk – humidity (\\d+)%':['🍄',{ar:'خطر عفن وفطريات – الرطوبة $1%',de:'Schimmel- & Pilzgefahr – Luftfeuchte $1%'}]};
+Object.keys(HZ).forEach(function(k){var ic=HZ[k][0],t=HZ[k][1],re=new RegExp('^'+ic+' '+C+': '+k+'$');['ar','de'].forEach(function(l){RX[l].push([re,function(m){var s=t[l];for(var i=2;i<m.length;i++)s=s.replace('$'+(i-1),m[i]);return c(m[1])+': '+s+' '+ic}])})});
+['ar','de'].forEach(function(l){RX[l].push([new RegExp('^🔥 '+C+' greenhouse (-?[\\d.]+)°C – heat-stress danger for crops$'),function(m){return l=='ar'?'البيت المحمي في '+c(m[1])+' '+m[2]+'°C – خطر إجهاد حراري للمحاصيل 🔥':'Gewächshaus '+c(m[1])+' '+m[2]+'°C – Hitzestress für Pflanzen 🔥'}])});
+function c(n){return (CITY[LG]&&CITY[LG][n])||n}
+function ext(s){if(!s)return '';var a=LG=='ar'?{' (demo)':' (عرض)',' (manual)':' (يدوي)',' · heater needed':' · يحتاج تدفئة'}:{' (demo)':' (Demo)',' (manual)':' (manuell)',' · heater needed':' · Heizung nötig'};Object.keys(a).forEach(function(k){s=s.split(k).join(a[k])});return s}
+function tr(s){var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),b=m[2];if(!b)return s;var o=EX[LG][b];if(o==null&&CITY[LG][b])o=CITY[LG][b];
+if(o==null){var R=RX[LG];for(var i=0;i<R.length;i++){var q=b.match(R[i][0]);if(q){o=R[i][1](q);break}}}if(o!=null&&LG=='ar')o=o.replace(/(-?[\d.]+(?:°C|%))/g,'\u2066$1\u2069');return o==null?s:m[1]+o+m[3]}
+var busy=0;function run(){busy=1;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return p=='SCRIPT'||p=='STYLE'?2:1}}),n;
+while(n=w.nextNode()){var cur=n.nodeValue,src=(n._t!=null&&n._t===cur)?n._e:cur;if(n._t!==cur)n._e=cur;var out=LG=='en'?src:tr(src);n._t=out;if(out!==cur)n.nodeValue=out}
+var ph={au:{en:'username',ar:'اسم المستخدم',de:'Benutzername'},ap:{en:'password',ar:'كلمة المرور',de:'Passwort'}};Object.keys(ph).forEach(function(k){var e=document.getElementById(k);if(e)e.placeholder=ph[k][LG]});
+document.documentElement.lang=LG;document.documentElement.dir=LG=='ar'?'rtl':'ltr';document.title=LG=='ar'?'غرفة التحكم - نخلة وتانه':LG=='de'?'Leitstand - Nakhla & Tanne':'Control Room - Nakhla & Tanne';
+var bs=document.querySelectorAll('.lg button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-l')==LG);busy=0}
+var pend=0;function sched(){if(busy||pend)return;pend=1;setTimeout(function(){pend=0;run()},0)}
+window.setLang=function(l){LG=l;try{localStorage.setItem('sfl',l)}catch(e){}run();try{chart()}catch(e){}};
+var bt=document.querySelector('.bt');if(bt){var g=document.createElement('div');g.className='lg';g.innerHTML='<button data-l="en" onclick="setLang(\'en\')">English</button><button data-l="ar" onclick="setLang(\'ar\')">العربية</button><button data-l="de" onclick="setLang(\'de\')">Deutsch</button>';bt.parentNode.appendChild(g)}
+new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,0);
+})();</script>
+</body></html>
